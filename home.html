@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh & Direct</title>
+    <link rel="icon" type="image/png" href="C:\Users\2024\Downloads\unnamed (4).jpg">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <header class="outerheader">
+        <div class="h1"><h1>Fresh  &  Direct</h1></div>
+        <div class="nav_bar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="About_us.html">About Us</a></li>
+            </ul>
+        </div>
+        <div class="phone"> +92 319 2152362</div>
+    </header>
+    <div class="main">
+        <div class="details" id="1">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+</div>
+<div class="details" id="2">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+
+</div>
+<div class="details" id="3">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+</div>
+<div class="details" id="4">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+</div>   
+    </div>
+    <div class="main">
+        <div class="details" id="5">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+
+</div>
+<div class="details" id="6">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+
+</div>
+<div class="details" id="7">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+
+</div>
+<div class="details" id="8">
+    
+    <div class="items">
+        <img alt="product image">
+    </div>
+
+    <div class="info">
+        <h3 class="product_name"></h3>
+        <p class="product_price"></p>
+    </div>
+
+    <div class="info">
+        <button class="minus">-</button>
+        <span class="product_quantity">0</span>
+        <button class="plus">+</button>
+    </div>
+    <button class="cart">Add to Cart</button>
+
+</div>
+    </div>
+    
+</body>
+
+   
+
+<script>
+   const items = [
+      {
+         name: "Milk",
+         image: "images/unnamed.jpg",
+         price: 100
+      },
+      {
+         name: "Eggs",
+         image: "images/unnamed (2).jpg",
+         price: 200
+      },
+      {
+         name: "Butter",
+         image: "images/unnamed (1).jpg",
+         price: 300
+      },
+      {
+         name: "Yogurt",
+         image: "images/unnamed (3).jpg",
+         price: 400
+      },
+      {
+         name: "Brown Bread",
+         image: "images/bread.jpg",
+         price: 150
+      },
+      {
+         name: "National Pickel",
+         image: "images/pickel.jpg",
+         price: 250
+      },
+      {
+         name: "National Jam",
+         image: "images/jam.jpg",
+         price: 450
+      },
+      {
+         name: "Green Tea",
+         image: "images/green_tea.jpg",
+         price: 350
+      }
+   ];
+
+   function loadProducts(items){
+
+    const productCards = document.querySelectorAll('.details');
+
+   for (let i = 0; i < productCards.length; i++) {
+
+      
+      const img = productCards[i].querySelector("img");
+      img.src = items[i].image;
+
+      
+      const name = productCards[i].querySelector("h3");
+      name.textContent = items[i].name;
+
+      
+      const price = productCards[i].querySelector("p");
+      price.textContent = "Rs. " + items[i].price;
+   };
+   }
+   loadProducts(items);
+   
+   const plusButtons = document.querySelectorAll('.plus');
+
+plusButtons.forEach((button) => {
+    button.addEventListener('click', function (e) {
+
+        const parent = e.target.parentElement;
+        const span = parent.querySelector('span');
+
+        let quantity = parseInt(span.textContent);
+        quantity++;
+
+        span.textContent = quantity;
+    });
+});
+const minusButtons= document.querySelectorAll('.minus');
+minusButtons.forEach((button)=>{
+button.addEventListener('click',function(e){
+    const parent = e.target.parentElement;
+    const span = parent.querySelector('span');
+    let quantity = span.textContent;
+    if(quantity>0){
+        quantity--;
+    }
+    span.textContent=quantity;
+})
+})
+
+
+
+const carts = document.querySelectorAll('.cart');
+
+carts.forEach((btn) => {
+
+    btn.addEventListener('click', function() {
+
+        const product = btn.parentElement;
+        const id = product.id;
+
+        const name = product.querySelector('.product_name').textContent;
+        const priceText = product.querySelector('.product_price').textContent;
+        const quantityText = product.querySelector('.product_quantity').textContent;
+        const url = product.querySelector('img').src;
+
+        const price = parseInt(priceText.replace("Rs. ", ""));
+        const quantity = parseInt(quantityText);
+
+        if (quantity === 0) {
+            alert("Please select quantity first");
+            return;
+        }
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        
+        const existingProduct = cart.find(item => item.name === name);
+
+        if (existingProduct) {
+            existingProduct.quantity += quantity;   
+        } else {
+            cart.push({
+                id:id,
+                name: name,
+                price: price,
+                quantity: quantity,
+                url :url
+            });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        alert("Product Added To Cart ✅");
+    });
+
+});
+
+</script>
+</html>

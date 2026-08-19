@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+     <link rel="icon" type="image/png" href="C:\Users\2024\Downloads\unnamed (4).jpg">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header><div class="outerheader">
+        <div class="h1"><h1>Fresh  &  Direct</h1></div>
+        <div class="nav_bar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="About_us.html">About Us</a></li>
+            </ul>
+        </div>
+        <div class="phone"> +92 319 2152362</div>
+    </div></header>
+    <main>
+        <h2>Your Cart</h2>
+        <div class="cart_items"></div>
+        <div class="outer_checkout"><div class="total"></div>
+        <button class="checkout"><a href="checkout.html">Checkout</a></button></div>
+        
+    </main>
+    <script>
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function loadProductsToCart() {
+
+    const container = document.querySelector('.cart_items');
+    container.innerHTML = "";
+
+    cart.forEach((product) => {
+
+        const div = document.createElement('div');
+        div.classList.add("cart_item");
+
+        div.innerHTML = `
+            <div class="cart_item_img">
+                <img src="${product.url}">
+            </div>
+            <div class="cart_item_details">Product Name: ${product.name}</div>
+            <div class="cart_item_details">Price: Rs. ${product.price}</div>
+            <div class="cart_item_details">Quantity: ${product.quantity}</div>
+            <div class="cart_item_details">Total: Rs. ${product.price * product.quantity}</div>
+            <button class="cancel" data-id="${product.id}">❌</button>
+        `;
+
+        container.appendChild(div);
+    });
+
+    calculateTotal();
+}
+
+function calculateTotal() {
+    let total = 0;
+
+    cart.forEach((item) => {
+        total += item.price * item.quantity;
+    });
+
+    document.querySelector('.total').innerHTML =
+        `Your Total is: Rs. ${total}`;
+}
+
+
+
+document.querySelector('.cart_items').addEventListener('click', function (e) {
+
+    if (e.target.classList.contains('cancel')) {
+
+        const productId = e.target.dataset.id;   
+
+        cart = cart.filter(product => product.id != productId);
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        loadProductsToCart();
+    }
+});
+loadProductsToCart();
+
+</script>
+</body>
+
+
+</html>
